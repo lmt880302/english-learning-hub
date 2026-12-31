@@ -136,7 +136,7 @@ h1{
   font-size:clamp(30px,4.6vw,42px);line-height:1.28;letter-spacing:.005em;
   margin:0 0 14px;max-width:16em;text-wrap:balance;line-break:strict;
 }
-.punct{margin-left:-.16em;letter-spacing:0}
+.punct{margin-left:-.34em;letter-spacing:0}
 h2{
   font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.4;
   margin:52px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);
@@ -298,6 +298,7 @@ textarea{font-family:inherit}
 .fam-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:16px}
 .fam-row .muted{color:var(--ink2)}
 .fam-row button{
+  flex:1 1 0;max-width:170px;
   border:1px solid var(--line-strong);background:transparent;color:var(--ink2);
   border-radius:999px;padding:10px 24px;font-size:14px;letter-spacing:.06em;min-height:44px;
   transition:all .22s var(--ease);
