@@ -18,8 +18,8 @@
   var SECTIONS = [
     { id: "grammar", name: "Grammar 文法訓練", sub: "選擇題 · 依弱點動態出題", min: 8 },
     { id: "vocab", name: "Vocabulary 每日單字", sub: "今日 10 個實用單字與片語", min: 7 },
-    { id: "listening", name: "Listening 聽力練習", sub: "聽對話回答問題，逐步加速", min: 7 },
-    { id: "speaking", name: "Speaking 口說情境", sub: "選最佳回應，再開口跟讀", min: 5 },
+    { id: "listening", name: "Listening 聽力練習", sub: "聽對話回答問題 逐步加速", min: 7 },
+    { id: "speaking", name: "Speaking 口說情境", sub: "選最佳回應 再開口跟讀", min: 5 },
     { id: "review", name: "Review 錯題複習", sub: "間隔複習到期的錯題", min: 3 }
   ];
 
