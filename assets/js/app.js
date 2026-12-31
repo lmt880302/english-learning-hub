@@ -223,9 +223,13 @@
     var days7 = last7Days();
     var maxMin = Math.max(10, Math.max.apply(null, days7.map(function (x) { return x.minutes; })));
     var hist = state.history.slice(0, 8);
+    var now = new Date();
+    var dateLine = now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 · " +
+      ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][now.getDay()];
     app.innerHTML =
-      '<p class="eyebrow">Dashboard</p><h1>今天，也向自然英文靠近一點</h1>' +
-      '<p class="lede">目標：日常溝通、外商面試、供應鏈與物控工作英文。每天 30 分鐘，重點是把看得懂的英文，變成說得出口的英文。</p>' +
+      '<section class="hero"><p class="hero-date">' + dateLine + '</p>' +
+      '<p class="eyebrow">Dashboard</p><h1>今天，也向自然英文<br>靠近一點。</h1>' +
+      '<p class="lede">目標：日常溝通、外商面試、供應鏈與物控工作英文。每天 30 分鐘，重點是把看得懂的英文，變成說得出口的英文。</p></section>' +
       '<div class="grid grid-4">' +
         stat(doneCount + " / 5", "今日完成項目") +
         stat(streakDays() + " 天", "連續學習（累積 " + studyDays() + " 天）") +
@@ -264,7 +268,7 @@
       '<div class="progress"><i style="width:' + doneCount / 5 * 100 + '%"></i></div>' +
       "<p class='muted small'>已完成 " + doneCount + " / 5 項 · 今日已學習約 " + Math.round(d.minutes) + " 分鐘</p>" +
       planHTML() +
-      (doneCount === 5 ? '<div class="card" style="text-align:center"><h2 style="margin-top:0">🎉 今日計畫全部完成</h2><p class="muted">保持節奏，明天見。想多練一點也可以從上方選單自由練習。</p></div>' : "");
+      (doneCount === 5 ? '<div class="card center-card"><p class="eyebrow" style="justify-content:center">Complete</p><h2>今日計畫全部完成</h2><p class="muted">保持節奏，明天見。想多練一點也可以從上方選單自由練習。</p></div>' : "");
     bindPlan();
   }
 
@@ -342,7 +346,7 @@
     if (s.idx >= s.queue.length) {
       var acc = pct(s.correct, s.queue.length);
       completeSection("grammar", "文法 10 題 · Lv." + state.grammarLevel, s.correct, s.queue.length);
-      card.innerHTML = '<div style="text-align:center;padding:16px 0"><p class="eyebrow">Session Complete</p>' +
+      card.innerHTML = '<div class="complete-box"><p class="eyebrow">Session Complete</p>' +
         '<h2 style="margin:8px 0">' + s.correct + " / " + s.queue.length + " 答對（" + acc + "%）</h2>" +
         '<p class="muted">目前難度 Lv.' + state.grammarLevel + "。答錯的題目已排入間隔複習。</p>" +
         '<button class="btn" id="againBtn">再練一回</button> <button class="btn ghost" id="planBtn">回今日計畫</button></div>';
@@ -370,7 +374,7 @@
         state.grammarStreak++; state.grammarMissStreak = 0;
         if (state.grammarStreak >= 3 && state.grammarLevel < 5) {
           state.grammarLevel++; state.grammarStreak = 0;
-          toast("連續答對，難度提升到 Lv." + state.grammarLevel + " 🎉");
+          toast("連續答對，難度提升到 Lv." + state.grammarLevel);
         }
       } else {
         state.grammarMissStreak++; state.grammarStreak = 0;
@@ -427,10 +431,10 @@
     card.innerHTML =
       '<div class="session-bar"><span>今日單字 ' + (s.idx + 1) + " / " + s.list.length + '</span><span class="dots">' + "●".repeat(fam) + "○".repeat(3 - fam) + "</span></div>" +
       '<div class="word-card"><p class="pos">' + esc(v.pos) + '</p><p class="word">' + esc(v.word) + "</p>" +
-      '<button class="btn ghost small" id="pronBtn">🔊 發音</button>' +
+      '<button class="btn ghost small" id="pronBtn">播放發音</button>' +
       (s.flipped
         ? '<p style="margin-top:22px"><strong>' + esc(v.zh) + '</strong><br><span class="muted">' + esc(v.en) + "</span></p>" +
-          '<p>“' + esc(v.example) + '”</p>' +
+          '<p class="example">“' + esc(v.example) + '”</p>' +
           '<p><span class="chip gold">' + esc(v.phrase) + '</span> <span class="muted small">' + esc(v.phraseZh) + "</span></p>"
         : '<p style="margin-top:22px"><button class="btn" id="flipBtn">翻開看意思</button></p>') +
       "</div>" +
@@ -476,7 +480,7 @@
     if (!card) return;
     if (session.idx >= session.list.length) {
       completeSection("vocab", "單字測驗 10 題", session.correct, session.list.length);
-      card.innerHTML = '<div style="text-align:center;padding:16px 0"><h2 style="margin-top:0">' + session.correct + " / " + session.list.length + ' 答對</h2>' +
+      card.innerHTML = '<div class="complete-box"><p class="eyebrow">Session Complete</p><h2>' + session.correct + " / " + session.list.length + ' 答對</h2>' +
         '<p class="muted">答錯的單字已降低熟悉度，之後會優先複習。</p>' +
         '<button class="btn" id="vqAgain">再測一回</button> <button class="btn ghost" id="vqBack">回單字頁</button></div>';
       document.getElementById("vqAgain").addEventListener("click", startVocabQuiz);
@@ -541,7 +545,7 @@
     var answered = 0, correctCount = 0;
     app.innerHTML =
       '<button class="btn ghost small" id="backBtn">← 回聽力列表</button>' +
-      '<h1 style="font-size:30px">' + esc(p.title) + '</h1><p class="muted small">難度 Lv.' + p.level + "</p>" +
+      '<p class="eyebrow" style="margin-top:28px">Listening · Lv.' + p.level + '</p><h1>' + esc(p.title) + "</h1>" +
       '<div class="card"><div class="session-bar"><button class="btn" id="playBtn">▶ 播放對話</button>' +
       '<label class="small">語速 <input type="range" id="rateRange" min="0.7" max="1.25" step="0.05" value="0.95"> <span id="rateVal">0.95x</span></label></div>' +
       '<p class="muted small">建議先完整聽一次再作答；聽不懂的地方可以重播。</p>' +
@@ -585,7 +589,7 @@
           completeSection("listening", p.title, correctCount, p.questions.length);
           document.getElementById("transcript").hidden = false;
           document.getElementById("listenDone").innerHTML =
-            '<div class="card" style="text-align:center"><h2 style="margin-top:0">' + correctCount + " / " + p.questions.length + ' 答對</h2>' +
+            '<div class="card center-card"><h2>' + correctCount + " / " + p.questions.length + ' 答對</h2>' +
             '<p class="muted">逐字稿已開啟，建議對照重點片語再聽一次。</p>' +
             '<button class="btn" id="listenBack">回聽力列表</button></div>';
           document.getElementById("listenBack").addEventListener("click", viewListening);
@@ -619,13 +623,13 @@
     var item = { q: s.prompt, options: s.choices, answer: s.answer, explain: s.choiceExplain };
     app.innerHTML =
       '<button class="btn ghost small" id="backBtn">← 回口說列表</button>' +
-      '<h1 style="font-size:30px">' + esc(s.title) + "</h1>" +
+      '<p class="eyebrow" style="margin-top:28px">Speaking</p><h1>' + esc(s.title) + "</h1>" +
       '<div class="card"><p class="muted small">情境問題（先選最自然的回應）</p>' +
       quizHTML(item, '<span class="chip gold">口說 · 選最佳回應</span>') + "</div>" +
       '<div class="card" id="refCard" hidden><h3 style="margin-top:0">參考答案（開口跟讀）</h3>' +
-      '<p style="font-size:17.5px">“' + esc(s.reference) + '”</p>' +
-      '<button class="btn small" id="refPlay">🔊 播放參考答案</button> ' +
-      '<button class="btn ghost small" id="micBtn">🎙 語音辨識練習</button>' +
+      '<p class="reference-answer">“' + esc(s.reference) + '”</p>' +
+      '<button class="btn small" id="refPlay">播放參考答案</button> ' +
+      '<button class="btn ghost small" id="micBtn">語音辨識練習</button>' +
       '<p class="muted small" id="micResult"></p>' +
       "<h3>句型框架</h3>" + s.frames.map(function (f) { return '<span class="chip">' + esc(f) + "</span>"; }).join("") +
       "<h3>常見文法／用詞錯誤</h3>" + s.pitfalls.map(function (p) {
@@ -683,14 +687,14 @@
     var answered = 0, correctCount = 0;
     app.innerHTML =
       '<button class="btn ghost small" id="backBtn">← 回商務英文列表</button>' +
-      '<p class="eyebrow" style="margin-top:18px">Business English</p><h1 style="font-size:32px">' + esc(b.topic) + "</h1>" +
+      '<p class="eyebrow" style="margin-top:28px">Business English</p><h1>' + esc(b.topic) + "</h1>" +
       '<p class="lede">' + esc(b.intro) + "</p>" +
       '<div class="card"><h3 style="margin-top:0">關鍵片語</h3>' +
       b.phrases.map(function (p) {
         return '<div class="phrase-row"><span class="en">' + esc(p.en) + '</span> <span class="muted">— ' + esc(p.zh) + '</span><br><span class="muted small">“' + esc(p.example) + '”</span> ' +
-          '<button class="btn ghost small" data-say="' + esc(p.example) + '">🔊</button></div>';
+          '<button class="btn ghost small" data-say="' + esc(p.example) + '">播放</button></div>';
       }).join("") + "</div>" +
-      '<div class="card"><h3 style="margin-top:0">' + (b.excerpt.type === "email" ? "✉ 工作郵件範例" : "🗣 會議對話範例") + "：" + esc(b.excerpt.title) + "</h3>" +
+      '<div class="card"><h3 style="margin-top:0">' + (b.excerpt.type === "email" ? "工作郵件範例" : "會議對話範例") + "：" + esc(b.excerpt.title) + "</h3>" +
       '<div class="excerpt">' + esc(b.excerpt.body) + "</div></div>" +
       "<h2>小測驗</h2>" +
       b.quiz.map(function (q, i) {
@@ -712,7 +716,7 @@
           state.history = state.history.slice(0, 60);
           save();
           document.getElementById("bizDone").innerHTML =
-            '<div class="card" style="text-align:center"><h2 style="margin-top:0">' + correctCount + " / " + b.quiz.length + ' 答對 · 本課完成 ✓</h2>' +
+            '<div class="card center-card"><h2>' + correctCount + " / " + b.quiz.length + ' 答對 · 本課完成 ✓</h2>' +
             '<button class="btn" id="bizBack">回商務英文列表</button></div>';
           document.getElementById("bizBack").addEventListener("click", viewBusiness);
         }
@@ -774,7 +778,7 @@
     if (!card) return;
     if (session.idx >= session.list.length) {
       completeSection("review", "複習 " + session.list.length + " 題", session.correct, session.list.length);
-      card.innerHTML = '<div style="text-align:center;padding:16px 0"><h2 style="margin-top:0">' + session.correct + " / " + session.list.length + ' 答對</h2>' +
+      card.innerHTML = '<div class="complete-box"><p class="eyebrow">Session Complete</p><h2>' + session.correct + " / " + session.list.length + ' 答對</h2>' +
         '<p class="muted">答對的題目已排到下一個間隔（3／7／14 天），完成最後階段會移出錯題庫。</p>' +
         '<button class="btn" id="revBack">回錯題頁</button></div>';
       document.getElementById("revBack").addEventListener("click", viewErrors);
@@ -824,7 +828,7 @@
       '<p class="eyebrow">Settings</p><h1>設定與學習資料</h1>' +
       '<p class="lede">學習紀錄保存在此瀏覽器的 localStorage，不會上傳到任何伺服器。換裝置前請先匯出備份。</p>' +
       '<div class="card"><h3 style="margin-top:0">匯出進度</h3><p class="muted small">下載 JSON 備份檔，包含答題紀錄、錯題庫、單字熟悉度與學習天數。</p>' +
-      '<button class="btn" id="exportBtn">⬇ 匯出進度 JSON</button></div>' +
+      '<button class="btn" id="exportBtn">匯出進度 JSON</button></div>' +
       '<div class="card"><h3 style="margin-top:0">匯入進度</h3><p class="muted small">選擇先前匯出的 JSON 檔，將覆蓋目前的學習紀錄。</p>' +
       '<input type="file" id="importFile" accept="application/json,.json"></div>' +
       '<div class="card"><h3 style="margin-top:0">重置進度</h3><p class="muted small">清除所有學習紀錄，回到初始狀態（文法難度 Lv.3）。此動作無法復原。</p>' +
