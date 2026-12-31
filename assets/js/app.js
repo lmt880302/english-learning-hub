@@ -228,7 +228,7 @@
       ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][now.getDay()];
     app.innerHTML =
       '<section class="hero"><p class="hero-date">' + dateLine + '</p>' +
-      '<p class="eyebrow">Dashboard</p><h1>今天，也向自然英文<br>靠近一點。</h1>' +
+      '<p class="eyebrow">Dashboard</p><h1>今天，也向自然英文<br>靠近一點<span class="punct">。</span></h1>' +
       '<p class="lede">目標：日常溝通、外商面試、供應鏈與物控工作英文。每天 30 分鐘，重點是把看得懂的英文，變成說得出口的英文。</p></section>' +
       '<div class="grid grid-4">' +
         stat(doneCount + " / 5", "今日完成項目") +
@@ -247,12 +247,14 @@
       "<h2>今日計畫</h2>" + planHTML() +
       '<div class="grid grid-2"><div class="card"><h3 style="margin-top:0">最近 7 天學習時間</h3><div class="bars">' +
       days7.map(function (x) {
-        return '<div class="bar-col"><span class="bar-val">' + (x.minutes || "") + '</span><div class="bar" style="height:' + Math.max(3, x.minutes / maxMin * 70) + 'px"></div><span class="bar-label">' + x.label + "</span></div>";
-      }).join("") + "</div></div>" +
+        return '<div class="bar-col"><span class="bar-val">' + (x.minutes || "") + '</span><div class="bar' + (x.minutes ? "" : " empty") + '" style="height:' + Math.max(3, x.minutes / maxMin * 70) + 'px"></div><span class="bar-label">' + x.label + "</span></div>";
+      }).join("") + "</div>" +
+      (days7.some(function (x) { return x.minutes > 0; }) ? "" : '<p class="chart-empty">尚無資料 — 完成第一次練習後，這裡會記錄你的學習時間。</p>') +
+      "</div>" +
       '<div class="card"><h3 style="margin-top:0">歷史學習紀錄</h3>' +
-      (hist.length ? "<table>" + hist.map(function (h) {
+      (hist.length ? '<div class="table-scroll"><table class="history-table">' + hist.map(function (h) {
         return "<tr><td>" + esc(h.date) + "</td><td>" + esc(sectionName(h.section) === h.section ? h.section : sectionName(h.section)) + "</td><td>" + esc(h.detail) + "</td><td>" + (h.total ? h.correct + "/" + h.total : "") + "</td></tr>";
-      }).join("") + "</table>" : '<p class="muted">還沒有紀錄，從今日計畫的第一項開始吧。</p>') +
+      }).join("") + "</table></div>" : '<p class="muted">還沒有紀錄，從今日計畫的第一項開始吧。</p>') +
       "</div></div>";
     bindPlan();
   }
@@ -753,12 +755,14 @@
       '<div class="card"><h3 style="margin-top:0">最近 7 天答題正確率</h3><div class="bars">' +
       days7.map(function (x) {
         var v = x.acc === null ? 0 : x.acc;
-        return '<div class="bar-col"><span class="bar-val">' + (x.acc === null ? "" : x.acc + "%") + '</span><div class="bar" style="height:' + Math.max(3, v / maxAcc * 70) + 'px"></div><span class="bar-label">' + x.label + "</span></div>";
-      }).join("") + "</div></div></div>" +
-      (state.errors.length ? '<div class="card"><h3 style="margin-top:0">錯題清單（最近 15 題）</h3><table><tr><th>日期</th><th>類型</th><th>題目</th><th>下次複習</th></tr>' +
+        return '<div class="bar-col"><span class="bar-val">' + (x.acc === null ? "" : x.acc + "%") + '</span><div class="bar' + (x.acc === null ? " empty" : "") + '" style="height:' + Math.max(3, v / maxAcc * 70) + 'px"></div><span class="bar-label">' + x.label + "</span></div>";
+      }).join("") + "</div>" +
+      (days7.some(function (x) { return x.acc !== null; }) ? "" : '<p class="chart-empty">尚無資料 — 答題後這裡會顯示每日正確率。</p>') +
+      "</div></div>" +
+      (state.errors.length ? '<div class="card"><h3 style="margin-top:0">錯題清單（最近 15 題）</h3><div class="table-scroll"><table class="error-table"><tr><th>日期</th><th>類型</th><th>題目</th><th>下次複習</th></tr>' +
         state.errors.slice(-15).reverse().map(function (e) {
-          return "<tr><td>" + esc(e.date) + "</td><td>" + esc(CAT_ZH[e.category] || e.category) + "</td><td>" + esc(e.q.slice(0, 70)) + (e.q.length > 70 ? "…" : "") + "</td><td>" + esc(e.due) + "</td></tr>";
-        }).join("") + "</table></div>" : "");
+          return '<tr><td data-label="日期" class="nowrap">' + esc(e.date) + '</td><td data-label="類型">' + esc(CAT_ZH[e.category] || e.category) + '</td><td data-label="題目">' + esc(e.q.slice(0, 70)) + (e.q.length > 70 ? "…" : "") + '</td><td data-label="下次複習" class="nowrap">' + esc(e.due) + "</td></tr>";
+        }).join("") + "</table></div></div>" : "");
     var sr = document.getElementById("startReview");
     if (sr) sr.addEventListener("click", function () { startReview(due.slice(0, 10)); });
     var mr = document.getElementById("markReview");
