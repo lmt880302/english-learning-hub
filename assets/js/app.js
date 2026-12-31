@@ -352,7 +352,7 @@
     }
     var item = s.queue[s.idx];
     card.innerHTML =
-      '<div class="session-bar"><span>第 ' + (s.idx + 1) + " / " + s.queue.length + ' 題</span><span>答對 ' + s.correct + " · Lv." + state.grammarLevel + "</span></div>" +
+      '<div class="session-bar"><span>第 ' + (s.idx + 1) + " / " + s.queue.length + ' 題</span><span id="grammarScore">答對 ' + s.correct + " · Lv." + state.grammarLevel + "</span></div>" +
       '<div class="progress"><i style="width:' + s.idx / s.queue.length * 100 + '%"></i></div>' +
       quizHTML(item, '<span class="chip gold">' + esc(CAT_ZH[item.cat] || item.cat) + '</span><span class="chip">難度 Lv.' + item.level + "</span>") +
       '<div style="margin-top:18px;text-align:right"><button class="btn" id="nextBtn" disabled>下一題 →</button></div>';
@@ -381,6 +381,8 @@
         }
       }
       save(); renderHeader();
+      var gs = document.getElementById("grammarScore");
+      if (gs) gs.textContent = "答對 " + s.correct + " · Lv." + state.grammarLevel;
       var nb = document.getElementById("nextBtn");
       nb.disabled = false;
       nb.addEventListener("click", function () { s.idx++; renderGrammarQ(); });
