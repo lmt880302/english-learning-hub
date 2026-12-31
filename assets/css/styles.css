@@ -295,12 +295,12 @@ textarea{font-family:inherit}
   font-family:var(--serif);font-style:italic;font-size:18.5px;
   line-height:1.7;color:var(--ink2);max-width:520px;margin:18px auto;
 }
-.fam-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:16px}
+.fam-row{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap;align-items:center;margin-top:16px}
 .fam-row .muted{color:var(--ink2)}
 .fam-row button{
   flex:1 1 0;max-width:170px;
   border:1px solid var(--line-strong);background:transparent;color:var(--ink2);
-  border-radius:999px;padding:10px 24px;font-size:14px;letter-spacing:.06em;min-height:44px;
+  border-radius:999px;padding:10px 6px;font-size:14px;letter-spacing:.02em;min-height:44px;white-space:nowrap;min-width:0;
   transition:all .22s var(--ease);
 }
 .fam-row button:hover{border-color:var(--gold);color:var(--gold-deep)}
